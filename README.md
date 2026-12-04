@@ -15,12 +15,14 @@ Everything needed to run the Software Observatory data pipeline on a server, and
 2. Transforms what they imported.
 3. Imports from GitHub, then transforms that.
 4. Runs the rest of the ETL, from grouping to publishing the tools collection.
+5. Updates semantic search: writes example queries for new or changed tools and indexes them in Qdrant.
 
 ## What is not in this repository
 
 - **`.env`**: keep a copy. Without it, every credential has to be issued again.
 - **The database**: MongoDB runs on another server and needs its own backups.
-- **`data/`**: outputs of past runs. A new server starts without them.
+- **`data/`**: outputs of past runs. A new server can start without them, except for `data/semantic_search/readmes.jsonl` (GitHub READMEs, about 120 MB): keep a copy. Without it, they are all downloaded again, which takes hours, and queries are rewritten for tools whose README changed.
+- **Qdrant**: the semantic search index. It can be rebuilt with `docker compose run --rm rsetl search-index` (and again with `--names`).
 
 ## Deploy on a new server
 
@@ -48,20 +50,25 @@ You need a Linux server with git, curl, [Docker](https://docs.docker.com/engine/
    | `GEPETO_API_KEY` | Gepeto, the BSC language model service |
    | `OBSERVATORY_ADMIN_TOKEN` | The admin token configured in the Observatory API |
    | `HUGGINGFACE_API_KEY` | Hugging Face. Optional; avoids download limits |
+   | `QDRANT_API_KEY` | The same key as in the `.env` of the website's services, where Qdrant runs |
 
-3. Pull the images:
+3. Restore `data/semantic_search/readmes.jsonl` from your copy.
+
+   Qdrant runs with the website's services, on the same server. Start those first. If the Docker network they share doesn't exist yet, create it with `docker network create observatory-shared`.
+
+4. Pull the images:
 
    ```sh
    docker compose pull
    ```
 
-4. Check the credentials and connections:
+5. Check the credentials and connections:
 
    ```sh
    docker compose run --rm rsetl check-env
    ```
 
-5. Schedule the pipeline. Run `crontab -e` and add:
+6. Schedule the pipeline. Run `crontab -e` and add:
 
    ```
    # Full pipeline, Mondays and Thursdays. flock skips a run if the last one is still going.
@@ -83,10 +90,10 @@ A full run can take more than a day, mostly because of the GitHub import.
 ```sh
 tail -f pipeline.log                                       # follow a run
 docker compose run --rm sourceforge-importer               # run one importer
-docker compose run --rm rsetl run --from-stage grouping    # run only the last step
+docker compose run --rm rsetl run --from-stage grouping    # run only step 4
 ```
 
-**If a run fails**, fix the cause and run the remaining commands from `run_pipeline.sh` by hand. To continue the last step from a given stage, use `docker compose run --rm rsetl run --resume-run latest --from-stage <stage>`.
+**If a run fails**, fix the cause and run the remaining commands from `run_pipeline.sh` by hand. To continue step 4 from a given stage, use `docker compose run --rm rsetl run --resume-run latest --from-stage <stage>`.
 
 **To update an image**, change its tag in `docker-compose.yml`, commit, and on the server run `git pull && docker compose pull`.
 

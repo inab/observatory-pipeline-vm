@@ -63,6 +63,9 @@ services:
   rsetl:
     image: ghcr.io/inab/research-software-etl:0.2.0
     restart: "no"
+    networks:
+      - default
+      - observatory-shared   # where Qdrant is
     env_file:
       - .env
     environment:
@@ -78,6 +81,15 @@ services:
       # TODO: make the path relative in the code
       - ./state/pair_decisions.jsonl:/app/src/application/services/integration/disambiguation/pair_decisions.jsonl
       - hf-cache:/app/.cache/huggingface
+
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: ${MTU:-1442}
+  # Created by hand, shared with the website's services
+  observatory-shared:
+    external: true
 
 volumes:
   sourceforge-state:
