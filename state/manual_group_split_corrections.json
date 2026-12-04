@@ -1,0 +1,11 @@
+[
+  [
+    "biotools/histone_coder",
+    "biotools/isoscale"
+  ],
+  [
+    "biotools/quant",
+    "biotools/wiff2dta",
+    "sourceforge/protms"
+  ]
+]

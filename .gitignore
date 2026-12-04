@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Run outputs
+data/
+*.log
+
+# Downloaded by run_pipeline.sh from the research-software-etl repository
+state/human_conflicts_log.jsonl
+
+.DS_Store
