@@ -61,7 +61,7 @@ services:
 
   # --- ETL -------------------------------------------------------------------
   rsetl:
-    image: ghcr.io/inab/research-software-etl:v0.2.0
+    image: ghcr.io/inab/research-software-etl:0.2.0
     restart: "no"
     env_file:
       - .env
