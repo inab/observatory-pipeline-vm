@@ -95,3 +95,7 @@ docker compose run --rm rsetl run --from-stage grouping    # run only the last s
 ```sh
 git add state && git commit -m "Update curation decisions" && git push
 ```
+
+## License
+
+[MIT](LICENSE)
