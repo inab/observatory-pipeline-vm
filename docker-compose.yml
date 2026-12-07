@@ -4,25 +4,25 @@
 services:
   # --- Importers -------------------------------------------------------------
   bioconda-importer:
-    image: ghcr.io/inab/bioconda-importer:v0.2.0
+    image: ghcr.io/inab/bioconda-importer:v0.2.2
     restart: "no"
     env_file:
       - .env
 
   bioconductor-importer:
-    image: ghcr.io/inab/bioconductor-importer:v0.1.10
+    image: ghcr.io/inab/bioconductor-importer:v0.1.11
     restart: "no"
     env_file:
       - .env
 
   opeb-metrics-importer:
-    image: ghcr.io/inab/opeb-metrics-importer:v0.1.1
+    image: ghcr.io/inab/opeb-metrics-importer:v0.1.2
     restart: "no"
     env_file:
       - .env
 
   opeb-tools-importer:
-    image: ghcr.io/inab/opeb-tools-importer:v0.1.2
+    image: ghcr.io/inab/opeb-tools-importer:v0.1.3
     restart: "no"
     env_file:
       - .env
@@ -37,14 +37,14 @@ services:
       - sourceforge-state:/data
 
   toolshed-importer:
-    image: ghcr.io/inab/toolshed-importer:v0.1.5
+    image: ghcr.io/inab/toolshed-importer:v0.1.6
     restart: "no"
     env_file:
       - .env
 
   # Github importer reads the pretools collection, so it runs after the first transformation.
   github-importer:
-    image: ghcr.io/inab/github-importer:v0.5.2
+    image: ghcr.io/inab/github-importer:v0.5.3
     restart: "no"
     env_file:
       - .env
