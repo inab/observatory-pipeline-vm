@@ -13,8 +13,8 @@ docker compose up bioconda-importer bioconductor-importer opeb-metrics-importer 
   opeb-tools-importer sourceforge-importer toolshed-importer || echo "WARNING: an importer failed"
 
 # 2. Transform everything except GitHub
-transform bioconda bioconda_recipes biotools bioconductor galaxy_metadata \
-  toolshed galaxy sourceforge opeb_metrics
+transform bioconda_recipes biotools bioconductor galaxy_metadata galaxy \
+  sourceforge opeb_metrics
 
 # 3. GitHub: import, then transform
 run github-importer --refresh-listing-cache

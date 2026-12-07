@@ -10,13 +10,13 @@ services:
       - .env
 
   bioconductor-importer:
-    image: ghcr.io/inab/bioconductor-importer:v0.1.11
+    image: ghcr.io/inab/bioconductor-importer:v0.1.12
     restart: "no"
     env_file:
       - .env
 
   opeb-metrics-importer:
-    image: ghcr.io/inab/opeb-metrics-importer:v0.1.2
+    image: ghcr.io/inab/opeb-metrics-importer:v0.1.3
     restart: "no"
     env_file:
       - .env
@@ -28,7 +28,7 @@ services:
       - .env
 
   sourceforge-importer:
-    image: ghcr.io/inab/sourceforge-importer:v0.1.8
+    image: ghcr.io/inab/sourceforge-importer:v0.1.9
     restart: "no"
     env_file:
       - .env
@@ -54,7 +54,7 @@ services:
 
   # --- ETL -------------------------------------------------------------------
   rsetl:
-    image: ghcr.io/inab/research-software-etl:0.2.0
+    image: ghcr.io/inab/research-software-etl:0.2.1
     restart: "no"
     networks:
       - default
