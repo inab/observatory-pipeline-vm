@@ -23,7 +23,7 @@ transform github
 # 4. The rest of the pipeline, with the latest conflict resolutions by curators
 curl -fsSL --retry 5 -o state/human_conflicts_log.jsonl \
   https://raw.githubusercontent.com/inab/research-software-etl/main/human_annotations/human_conflicts_log.jsonl
-run rsetl run --from-stage grouping
+run rsetl run --from-stage grouping --no-llm
 
 # 5. Semantic search: queries for new or changed tools, then the Qdrant indexes
 run rsetl synthetic-queries generate

@@ -54,8 +54,9 @@ services:
 
   # --- ETL -------------------------------------------------------------------
   rsetl:
-    image: ghcr.io/inab/research-software-etl:0.2.1
+    image: ghcr.io/inab/research-software-etl:0.2.2
     restart: "no"
+    init: true   # reaps the zombie processes headless Chrome leaves behind
     networks:
       - default
       - observatory-shared   # where Qdrant is
