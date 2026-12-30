@@ -54,7 +54,7 @@ services:
 
   # --- ETL -------------------------------------------------------------------
   rsetl:
-    image: ghcr.io/inab/research-software-etl:0.2.5
+    image: ghcr.io/inab/research-software-etl:0.2.6
     restart: "no"
     init: true   # reaps the zombie processes headless Chrome leaves behind
     networks:
